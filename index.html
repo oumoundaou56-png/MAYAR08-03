@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧬 L'Évolution des Espèces — SVT 3ème</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Righteous&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e17;
+    --card: #1a1a2e;
+    --card2: #16213e;
+    --accent1: #e94560;
+    --accent2: #f5a623;
+    --accent3: #00d4aa;
+    --accent4: #7c6af7;
+    --accent5: #ff6b9d;
+    --text: #fffffe;
+    --muted: #a7a9be;
+    --border: rgba(255,255,255,0.08);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Nunito’, sans-serif;
+background: var(–bg);
+color: var(–text);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* BACKGROUND */
+body::before {
+content: ‘’;
+position: fixed;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background:
+radial-gradient(ellipse at 20% 20%, rgba(233,69,96,0.12) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 80%, rgba(124,106,247,0.12) 0%, transparent 50%),
+radial-gradient(ellipse at 60% 20%, rgba(0,212,170,0.08) 0%, transparent 40%);
+pointer-events: none;
+z-index: 0;
+}
+
+.container {
+max-width: 900px;
+margin: 0 auto;
+padding: 2rem 1.5rem 4rem;
+position: relative;
+z-index: 1;
+}
+
+/* HEADER */
+header {
+text-align: center;
+padding: 3rem 0 2rem;
+animation: fadeDown 0.8s ease both;
+}
+
+.header-badge {
+display: inline-block;
+background: linear-gradient(135deg, var(–accent1), var(–accent4));
+color: white;
+font-size: 0.75rem;
+font-weight: 800;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 0.4rem 1.2rem;
+border-radius: 999px;
+margin-bottom: 1rem;
+}
+
+h1 {
+font-family: ‘Righteous’, cursive;
+font-size: clamp(2rem, 5vw, 3.5rem);
+line-height: 1.1;
+background: linear-gradient(135deg, #fff 0%, var(–accent3) 50%, var(–accent4) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 0.5rem;
+}
+
+.subtitle {
+color: var(–muted);
+font-size: 1rem;
+font-weight: 600;
+}
+
+/* NAV TABS */
+.nav-tabs {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+justify-content: center;
+margin: 2rem 0;
+animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.tab-btn {
+background: var(–card);
+border: 1.5px solid var(–border);
+color: var(–muted);
+padding: 0.6rem 1.2rem;
+border-radius: 999px;
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.85rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.25s;
+}
+
+.tab-btn:hover, .tab-btn.active {
+border-color: var(–accent3);
+color: var(–accent3);
+background: rgba(0,212,170,0.08);
+transform: translateY(-1px);
+}
+
+/* SECTIONS */
+.section {
+display: none;
+animation: fadeUp 0.4s ease both;
+}
+.section.active { display: block; }
+
+/* CARDS */
+.card {
+background: var(–card);
+border: 1.5px solid var(–border);
+border-radius: 20px;
+padding: 1.8rem;
+margin-bottom: 1.5rem;
+transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-2px); }
+
+.card-title {
+font-family: ‘Righteous’, cursive;
+font-size: 1.3rem;
+margin-bottom: 1rem;
+display: flex;
+align-items: center;
+gap: 0.6rem;
+}
+
+.card-title .icon {
+font-size: 1.6rem;
+}
+
+/* DEFINITION CARDS */
+.def-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 1rem;
+}
+
+.def-card {
+background: var(–card2);
+border-radius: 16px;
+padding: 1.2rem;
+border-left: 4px solid var(–accent4);
+transition: all 0.2s;
+cursor: pointer;
+}
+
+.def-card:hover { border-left-color: var(–accent3); transform: translateX(4px); }
+
+.def-term {
+font-weight: 800;
+color: var(–accent4);
+font-size: 0.95rem;
+margin-bottom: 0.4rem;
+}
+
+.def-text {
+color: var(–muted);
+font-size: 0.88rem;
+line-height: 1.5;
+}
+
+/* MECHANISM CARDS */
+.mech-card {
+background: var(–card2);
+border-radius: 20px;
+padding: 1.5rem;
+margin-bottom: 1rem;
+border-top: 3px solid transparent;
+position: relative;
+overflow: hidden;
+}
+
+.mech-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+}
+
+.mech-card.red::before { background: linear-gradient(90deg, var(–accent1), var(–accent5)); }
+.mech-card.green::before { background: linear-gradient(90deg, var(–accent3), #00b4d8); }
+.mech-card.purple::before { background: linear-gradient(90deg, var(–accent4), var(–accent5)); }
+.mech-card.orange::before { background: linear-gradient(90deg, var(–accent2), var(–accent1)); }
+
+.mech-title {
+font-weight: 900;
+font-size: 1.1rem;
+margin-bottom: 0.8rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.mech-card.red .mech-title { color: var(–accent1); }
+.mech-card.green .mech-title { color: var(–accent3); }
+.mech-card.purple .mech-title { color: var(–accent4); }
+.mech-card.orange .mech-title { color: var(–accent2); }
+
+.steps {
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+margin: 1rem 0;
+}
+
+.step {
+display: flex;
+align-items: flex-start;
+gap: 0.8rem;
+}
+
+.step-num {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.8rem;
+font-weight: 900;
+flex-shrink: 0;
+}
+
+.red .step-num { background: rgba(233,69,96,0.2); color: var(–accent1); }
+.green .step-num { background: rgba(0,212,170,0.2); color: var(–accent3); }
+.purple .step-num { background: rgba(124,106,247,0.2); color: var(–accent4); }
+
+.step-text { font-size: 0.9rem; color: var(–muted); padding-top: 4px; line-height: 1.5; }
+.step-text strong { color: var(–text); }
+
+/* EXAMPLE BOX */
+.example-box {
+background: rgba(255,255,255,0.04);
+border-radius: 12px;
+padding: 1rem 1.2rem;
+margin-top: 0.8rem;
+border: 1px solid var(–border);
+}
+
+.example-label {
+font-size: 0.72rem;
+font-weight: 800;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–accent2);
+margin-bottom: 0.4rem;
+}
+
+.example-text { font-size: 0.88rem; color: var(–muted); line-height: 1.6; }
+.example-text strong { color: var(–text); }
+
+/* SCHEMA */
+.schema {
+background: var(–card2);
+border-radius: 16px;
+padding: 1.5rem;
+text-align: center;
+}
+
+.schema-box {
+display: inline-block;
+padding: 0.6rem 1.5rem;
+border-radius: 10px;
+font-weight: 700;
+font-size: 0.9rem;
+margin: 0.3rem;
+}
+
+.s-start { background: rgba(0,212,170,0.15); color: var(–accent3); border: 1.5px solid var(–accent3); }
+.s-event { background: rgba(233,69,96,0.15); color: var(–accent1); border: 1.5px solid var(–accent1); }
+.s-group { background: rgba(124,106,247,0.15); color: var(–accent4); border: 1.5px solid var(–accent4); }
+.s-mech { background: rgba(245,166,35,0.15); color: var(–accent2); border: 1.5px solid var(–accent2); }
+.s-result { background: linear-gradient(135deg, rgba(0,212,170,0.2), rgba(124,106,247,0.2)); color: var(–text); border: 1.5px solid var(–accent3); }
+
+.arrow {
+color: var(–muted);
+font-size: 1.3rem;
+display: block;
+margin: 0.1rem 0;
+}
+
+.schema-row {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 1rem;
+flex-wrap: wrap;
+}
+
+/* DARWIN VS LAMARCK */
+.versus {
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+gap: 1rem;
+align-items: start;
+margin-top: 1rem;
+}
+
+.versus-card {
+background: var(–card2);
+border-radius: 16px;
+padding: 1.2rem;
+}
+
+.versus-wrong { border: 1.5px solid rgba(233,69,96,0.4); }
+.versus-right { border: 1.5px solid rgba(0,212,170,0.4); }
+
+.versus-label {
+font-weight: 900;
+font-size: 1rem;
+margin-bottom: 0.6rem;
+display: flex;
+align-items: center;
+gap: 0.4rem;
+}
+
+.versus-wrong .versus-label { color: var(–accent1); }
+.versus-right .versus-label { color: var(–accent3); }
+
+.versus-vs {
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘Righteous’, cursive;
+font-size: 1.4rem;
+color: var(–accent2);
+padding-top: 2rem;
+}
+
+.versus p { font-size: 0.85rem; color: var(–muted); line-height: 1.6; }
+
+/* QCM */
+.qcm-question {
+background: var(–card2);
+border-radius: 16px;
+padding: 1.4rem;
+margin-bottom: 1rem;
+}
+
+.q-text {
+font-weight: 700;
+font-size: 0.95rem;
+margin-bottom: 1rem;
+color: var(–text);
+}
+
+.q-num {
+display: inline-block;
+background: var(–accent4);
+color: white;
+width: 24px;
+height: 24px;
+border-radius: 50%;
+text-align: center;
+line-height: 24px;
+font-size: 0.8rem;
+font-weight: 800;
+margin-right: 0.5rem;
+}
+
+.options { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.option {
+display: flex;
+align-items: center;
+gap: 0.8rem;
+background: rgba(255,255,255,0.03);
+border: 1.5px solid var(–border);
+border-radius: 10px;
+padding: 0.7rem 1rem;
+cursor: pointer;
+transition: all 0.2s;
+font-size: 0.88rem;
+color: var(–muted);
+}
+
+.option:hover {
+border-color: var(–accent4);
+color: var(–text);
+background: rgba(124,106,247,0.08);
+}
+
+.option.correct {
+border-color: var(–accent3);
+background: rgba(0,212,170,0.1);
+color: var(–accent3);
+}
+
+.option.wrong {
+border-color: var(–accent1);
+background: rgba(233,69,96,0.1);
+color: var(–accent1);
+}
+
+.option-letter {
+width: 24px;
+height: 24px;
+border-radius: 6px;
+background: rgba(255,255,255,0.06);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 800;
+font-size: 0.8rem;
+flex-shrink: 0;
+}
+
+.feedback {
+margin-top: 0.8rem;
+padding: 0.8rem 1rem;
+border-radius: 10px;
+font-size: 0.85rem;
+font-weight: 700;
+display: none;
+}
+
+.feedback.show { display: block; }
+.feedback.correct-fb { background: rgba(0,212,170,0.12); color: var(–accent3); border: 1px solid rgba(0,212,170,0.3); }
+.feedback.wrong-fb { background: rgba(233,69,96,0.12); color: var(–accent1); border: 1px solid rgba(233,69,96,0.3); }
+
+/* SCORE */
+.score-bar {
+background: var(–card2);
+border-radius: 16px;
+padding: 1.2rem 1.5rem;
+margin-bottom: 1.5rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1rem;
+flex-wrap: wrap;
+}
+
+.score-label { font-weight: 700; color: var(–muted); font-size: 0.9rem; }
+.score-num { font-family: ‘Righteous’, cursive; font-size: 1.8rem; color: var(–accent3); }
+
+.progress-bar {
+flex: 1;
+min-width: 120px;
+height: 8px;
+background: rgba(255,255,255,0.08);
+border-radius: 999px;
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–accent3), var(–accent4));
+border-radius: 999px;
+transition: width 0.5s ease;
+width: 0%;
+}
+
+.reset-btn {
+background: rgba(233,69,96,0.15);
+border: 1.5px solid var(–accent1);
+color: var(–accent1);
+padding: 0.5rem 1rem;
+border-radius: 8px;
+cursor: pointer;
+font-family: ‘Nunito’, sans-serif;
+font-weight: 700;
+font-size: 0.82rem;
+transition: all 0.2s;
+}
+.reset-btn:hover { background: rgba(233,69,96,0.25); }
+
+/* BREVET TIPS */
+.tip-card {
+background: var(–card2);
+border-radius: 16px;
+padding: 1.3rem;
+margin-bottom: 1rem;
+display: flex;
+gap: 1rem;
+align-items: flex-start;
+}
+
+.tip-icon {
+font-size: 1.8rem;
+flex-shrink: 0;
+line-height: 1;
+}
+
+.tip-title { font-weight: 800; margin-bottom: 0.3rem; font-size: 0.95rem; }
+.tip-text { font-size: 0.88rem; color: var(–muted); line-height: 1.6; }
+.tip-text strong { color: var(–text); }
+
+.phrase-brevet {
+background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(124,106,247,0.08));
+border: 1.5px solid rgba(0,212,170,0.3);
+border-radius: 16px;
+padding: 1.5rem;
+font-size: 0.95rem;
+line-height: 1.8;
+color: var(–text);
+font-style: italic;
+margin-top: 1rem;
+}
+
+.phrase-brevet strong { color: var(–accent3); font-style: normal; }
+
+/* KEYWORDS */
+.keywords {
+display: flex;
+flex-wrap: wrap;
+gap: 0.6rem;
+margin-top: 1rem;
+}
+
+.keyword {
+background: rgba(124,106,247,0.15);
+border: 1.5px solid rgba(124,106,247,0.3);
+color: var(–accent4);
+padding: 0.4rem 0.9rem;
+border-radius: 999px;
+font-size: 0.82rem;
+font-weight: 700;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+from { opacity: 0; transform: translateY(-20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+.versus { grid-template-columns: 1fr; }
+.versus-vs { padding: 0; }
+.def-grid { grid-template-columns: 1fr; }
+}
+
+/* HIGHLIGHT */
+.highlight {
+background: rgba(245,166,35,0.15);
+color: var(–accent2);
+padding: 0.1rem 0.4rem;
+border-radius: 4px;
+font-weight: 700;
+}
+
+/* SECTION TITLE */
+.section-title {
+font-family: ‘Righteous’, cursive;
+font-size: 1.6rem;
+margin-bottom: 1.5rem;
+display: flex;
+align-items: center;
+gap: 0.7rem;
+}
+
+hr.divider {
+border: none;
+border-top: 1px solid var(–border);
+margin: 1.5rem 0;
+}
+
+.tag {
+display: inline-block;
+font-size: 0.7rem;
+font-weight: 800;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 0.2rem 0.6rem;
+border-radius: 4px;
+margin-left: 0.5rem;
+vertical-align: middle;
+}
+.tag-wrong { background: rgba(233,69,96,0.2); color: var(–accent1); }
+.tag-right { background: rgba(0,212,170,0.2); color: var(–accent3); }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="header-badge">SVT · Chapitre 4 · 3ème</div>
+    <h1>L'Évolution des Espèces</h1>
+    <p class="subtitle">Cours complet · Exemples · QCM · Astuces Brevet</p>
+  </header>
+
+  <!-- NAVIGATION -->
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="showSection('definitions')">📖 Définitions</button>
+    <button class="tab-btn" onclick="showSection('mecanismes')">⚙️ Mécanismes</button>
+    <button class="tab-btn" onclick="showSection('moustiques')">🦟 Moustiques</button>
+    <button class="tab-btn" onclick="showSection('darwin')">🦕 Darwin vs Lamarck</button>
+    <button class="tab-btn" onclick="showSection('qcm')">📝 QCM</button>
+    <button class="tab-btn" onclick="showSection('brevet')">🎯 Brevet</button>
+  </nav>
+
+  <!-- ===================== DÉFINITIONS ===================== -->
+
+  <section id="definitions" class="section active">
+    <div class="section-title">📖 Toutes les définitions</div>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1.2rem;">Clique sur une carte pour la mémoriser !</p>
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="def-term">Évolution</div>
+        <div class="def-text">Transformation progressive des espèces vivantes au cours du temps (sur des millions d'années).</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Mutation</div>
+        <div class="def-text">Modification accidentelle de l'ADN, qui se produit par hasard. C'est le point de départ de toute évolution.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Population</div>
+        <div class="def-text">Groupe d'individus appartenant à la même espèce et qui partagent un espace commun.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Espèce</div>
+        <div class="def-text">Ensemble d'individus capables de se reproduire entre eux et dont les descendants sont fertiles.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Sélection naturelle</div>
+        <div class="def-text">Mécanisme par lequel les individus les mieux adaptés survivent mieux et se reproduisent davantage.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Dérive génétique</div>
+        <div class="def-text">Modification aléatoire des caractères d'une population isolée, de génération en génération.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Isolement géographique</div>
+        <div class="def-text">Séparation physique d'une population par une barrière (mer, montagne, construction…).</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Biodiversité</div>
+        <div class="def-text">Diversité de toutes les espèces vivantes sur Terre. L'évolution permet son augmentation.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Allèle</div>
+        <div class="def-text">Version d'un gène (ex : allèle yeux bleus / allèle yeux marrons). Les mutations créent de nouveaux allèles.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Ancêtre commun</div>
+        <div class="def-text">Espèce du passé dont descendent deux espèces actuelles différentes.</div>
+      </div>
+    </div>
+
+```
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-title"><span class="icon">🧬</span> Le rôle des mutations</div>
+  <p style="color:var(--muted);font-size:0.9rem;line-height:1.7;">
+    Une mutation, c'est comme une <span class="highlight">faute de frappe dans l'ADN</span>. La plupart du temps ça ne change rien. Parfois c'est négatif. Mais parfois, une mutation donne un <strong>avantage</strong> dans un environnement donné.<br><br>
+    Cet avantage peut se transmettre aux enfants → c'est comme ça que l'évolution démarre. <strong>Sans mutations, pas d'évolution possible !</strong>
+  </p>
+</div>
+```
+
+  </section>
+
+  <!-- ===================== MÉCANISMES ===================== -->
+
+  <section id="mecanismes" class="section">
+    <div class="section-title">⚙️ Les mécanismes de l'évolution</div>
+
+```
+<!-- SÉLECTION NATURELLE -->
+<div class="mech-card red">
+  <div class="mech-title">🏆 La Sélection Naturelle</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Variation :</strong> Dans une population, les individus ne sont pas tous identiques grâce aux mutations</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Sélection :</strong> Ceux qui ont un caractère avantageux dans leur environnement survivent mieux</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Transmission :</strong> Ils se reproduisent plus et transmettent ce caractère à leurs enfants</div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label">🦋 Exemple — Le papillon poivré</div>
+    <div class="example-text">
+      <strong>Avant la pollution :</strong> les papillons blancs sont camouflés sur les lichens → ils survivent ✅ Les noirs se font manger ❌<br><br>
+      <strong>Après la pollution</strong> (arbres couverts de suie) : les noirs sont camouflés → ils survivent ✅ Les blancs se font manger ❌<br><br>
+      → L'environnement a changé, la sélection naturelle a changé aussi !
+    </div>
+  </div>
+
+  <div class="example-box" style="margin-top:0.6rem;">
+    <div class="example-label">🦠 Exemple — Bactéries résistantes</div>
+    <div class="example-text">
+      Une bactérie mute et devient résistante à l'antibiotique. Toutes les autres meurent → elle survit et se reproduit → toute sa descendance est résistante.<br>
+      <strong>C'est pour ça qu'il ne faut pas arrêter un traitement trop tôt !</strong>
+    </div>
+  </div>
+</div>
+
+<!-- DÉRIVE GÉNÉTIQUE -->
+<div class="mech-card green">
+  <div class="mech-title">🎲 La Dérive Génétique</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Isolement :</strong> Une partie de la population se retrouve séparée (île, montagne, construction…)</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Hasard :</strong> Dans ce petit groupe, les fécondations se font au hasard → certains allèles deviennent fréquents, d'autres disparaissent</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Divergence :</strong> Après des milliers de générations, ce groupe est si différent qu'il ne peut plus se reproduire avec l'autre → <strong>nouvelle espèce !</strong></div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-label">🦁 Exemple — Lions du cratère Ngorongoro</div>
+    <div class="example-text">
+      Des lions isolés dans un cratère volcanique se reproduisent entre eux depuis des milliers d'années. Par hasard, leurs caractères évoluent différemment des autres lions d'Afrique.
+    </div>
+  </div>
+
+  <div class="example-box" style="margin-top:0.6rem;">
+    <div class="example-label">🐦 Exemple — Pinsons de Darwin (Galápagos)</div>
+    <div class="example-text">
+      Des pinsons du continent arrivent sur différentes îles. Sur chaque île, isolés, ils évoluent différemment. Résultat : des dizaines d'espèces avec des becs très différents ! C'est ce que Darwin a observé pour développer sa théorie.
+    </div>
+  </div>
+</div>
+
+<!-- SCHÉMA BILAN -->
+<div class="card">
+  <div class="card-title"><span class="icon">🗺️</span> Schéma bilan — Apparition d'une nouvelle espèce</div>
+  <div class="schema">
+    <div class="schema-box s-start">1 seule population de départ</div>
+    <span class="arrow">↓</span>
+    <div class="schema-box s-event">Événement séparateur (île, métro, montagne…)</div>
+    <span class="arrow">↓</span>
+    <div class="schema-row">
+      <div>
+        <div class="schema-box s-group">Groupe A (surface)</div>
+        <br><div class="schema-box s-mech">Sélection + Dérive</div>
+      </div>
+      <div style="color:var(--muted);font-size:1.5rem;">⟷</div>
+      <div>
+        <div class="schema-box s-group">Groupe B (isolé)</div>
+        <br><div class="schema-box s-mech">Sélection + Dérive</div>
+      </div>
+    </div>
+    <span class="arrow">↓</span>
+    <div class="schema-box s-event">Reproduction entre A et B : IMPOSSIBLE</div>
+    <span class="arrow">↓</span>
+    <div class="schema-box s-result">🎉 2 espèces différentes → Biodiversité augmente !</div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ===================== MOUSTIQUES ===================== -->
+
+  <section id="moustiques" class="section">
+    <div class="section-title">🦟 Les moustiques de Londres</div>
+
+```
+<div class="card">
+  <div class="card-title"><span class="icon">📖</span> L'histoire en simple</div>
+  <p style="color:var(--muted);font-size:0.9rem;line-height:1.8;">
+    Au départ, <strong>une seule espèce</strong> de moustique vivait à Londres : <em>Culex pipiens pipiens</em>.<br><br>
+    Quand le <strong>métro de Londres</strong> a été construit, certains moustiques se sont retrouvés <strong>enfermés sous terre</strong>. Ils ne pouvaient plus se mélanger avec les moustiques de surface.<br><br>
+    L'environnement sous terre est très différent : plus chaud, sombre, pas de végétation… Les moustiques les <strong>mieux adaptés</strong> à ce nouvel environnement ont survécu → <strong>sélection naturelle</strong>.<br><br>
+    Par <strong>dérive génétique</strong> aussi, les deux groupes ont évolué différemment.<br><br>
+    Résultat : une <strong>nouvelle espèce</strong> est apparue → <em>Culex pipiens molestus</em> !
+  </p>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">✏️</span> Le schéma à savoir faire (Activité 2)</div>
+  <div class="schema">
+    <div class="schema-box s-start"><em>Culex pipiens pipiens</em> (surface)</div>
+    <span class="arrow">↓</span>
+    <div class="schema-box s-event">🚇 Construction du métro de Londres</div>
+    <span class="arrow">↓</span>
+    <div class="schema-row">
+      <div>
+        <div class="schema-box s-group">Moustiques surface</div>
+      </div>
+      <div style="color:var(--muted);">isolement</div>
+      <div>
+        <div class="schema-box s-group">Moustiques métro (sous terre)</div>
+      </div>
+    </div>
+    <span class="arrow">↓</span>
+    <div class="schema-row">
+      <div class="schema-box s-mech">Sélection naturelle + Dérive génétique différentes</div>
+    </div>
+    <span class="arrow">↓</span>
+    <div class="schema-box s-event">Reproduction entre les 2 groupes : IMPOSSIBLE</div>
+    <span class="arrow">↓</span>
+    <div class="schema-box s-result">Nouvelle espèce : <em>Culex pipiens molestus</em> 🎉</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">✅</span> Le bilan à retenir (c) Je retiens)</div>
+  <p style="color:var(--muted);font-size:0.9rem;line-height:1.8;">
+    La <strong style="color:var(--accent3);">séparation géographique</strong> de deux populations peut aboutir à de telles différences que la <strong style="color:var(--accent1);">reproduction devient impossible</strong> entre elles.<br><br>
+    Il y a alors émergence de <strong style="color:var(--accent2);">nouvelles espèces</strong> → la <strong>biodiversité augmente</strong> !
+  </p>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">❓</span> Questions de compréhension</div>
+  <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:0.5rem;">
+    <div class="mech-card purple" style="padding:1rem;">
+      <p style="font-size:0.9rem;color:var(--muted);">1. Pourquoi les moustiques du métro ont-ils changé ?</p>
+      <p style="font-size:0.85rem;color:var(--accent4);margin-top:0.4rem;">→ Parce qu'ils étaient isolés et que la sélection naturelle + dérive génétique les ont fait évoluer différemment.</p>
+    </div>
+    <div class="mech-card purple" style="padding:1rem;">
+      <p style="font-size:0.9rem;color:var(--muted);">2. Comment sait-on que <em>Culex molestus</em> est une nouvelle espèce ?</p>
+      <p style="font-size:0.85rem;color:var(--accent4);margin-top:0.4rem;">→ Parce qu'il ne peut plus se reproduire avec <em>Culex pipiens pipiens</em> (ou si ça arrive, les descendants ne sont pas fertiles).</p>
+    </div>
+    <div class="mech-card purple" style="padding:1rem;">
+      <p style="font-size:0.9rem;color:var(--muted);">3. Quel événement a provoqué la séparation ?</p>
+      <p style="font-size:0.85rem;color:var(--accent4);margin-top:0.4rem;">→ La construction du métro de Londres (isolement géographique).</p>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ===================== DARWIN VS LAMARCK ===================== -->
+
+  <section id="darwin" class="section">
+    <div class="section-title">🦕 Darwin vs Lamarck</div>
+
+```
+<div class="versus">
+  <div class="versus-card versus-wrong">
+    <div class="versus-label">❌ Lamarck <span class="tag tag-wrong">Faux</span></div>
+    <p>Les individus <strong>se transforment pendant leur vie</strong> selon leurs besoins, et transmettent ces transformations à leurs enfants.</p>
+    <div class="example-box" style="margin-top:0.8rem;">
+      <div class="example-label">🦒 La girafe selon Lamarck</div>
+      <div class="example-text">La girafe s'étire toute sa vie pour atteindre les feuilles → son cou s'allonge → elle transmet son long cou à ses bébés.</div>
+    </div>
+    <p style="margin-top:0.8rem;font-size:0.82rem;color:var(--accent1);">🚫 Faux ! Ce qu'on acquiert pendant sa vie (muscles, bronzage…) ne se transmet PAS dans l'ADN.</p>
+  </div>
+
+  <div class="versus-vs">VS</div>
+
+  <div class="versus-card versus-right">
+    <div class="versus-label">✅ Darwin <span class="tag tag-right">Correct</span></div>
+    <p>Des individus <strong>naissent avec des variations aléatoires</strong>. Les mieux adaptés survivent et se reproduisent plus.</p>
+    <div class="example-box" style="margin-top:0.8rem;">
+      <div class="example-label">🦒 La girafe selon Darwin</div>
+      <div class="example-text">Certaines girafes <strong>naissaient déjà</strong> avec un cou plus long (mutation). Elles mangeaient mieux → survivaient mieux → plus de bébés au long cou. Les autres mouraient de faim.</div>
+    </div>
+    <p style="margin-top:0.8rem;font-size:0.82rem;color:var(--accent3);">✅ Seul l'ADN se transmet. Seuls les caractères génétiques évoluent !</p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-title"><span class="icon">📊</span> Tableau comparatif</div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+      <thead>
+        <tr style="border-bottom:1.5px solid var(--border);">
+          <th style="padding:0.8rem;text-align:left;color:var(--muted);"></th>
+          <th style="padding:0.8rem;text-align:left;color:var(--accent1);">❌ Lamarck</th>
+          <th style="padding:0.8rem;text-align:left;color:var(--accent3);">✅ Darwin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:0.8rem;color:var(--muted);">Idée principale</td>
+          <td style="padding:0.8rem;">Les individus se transforment pendant leur vie</td>
+          <td style="padding:0.8rem;">Les individus naissent avec des variations</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:0.8rem;color:var(--muted);">Exemple girafe</td>
+          <td style="padding:0.8rem;">S'étire → cou s'allonge</td>
+          <td style="padding:0.8rem;">Naît déjà avec un long cou (mutation)</td>
+        </tr>
+        <tr>
+          <td style="padding:0.8rem;color:var(--muted);">Ce qui se transmet</td>
+          <td style="padding:0.8rem;">Les caractères acquis</td>
+          <td style="padding:0.8rem;">Seulement les gènes (ADN)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">⚠️</span> Le piège classique à éviter</div>
+  <div class="mech-card orange">
+    <p style="color:var(--muted);font-size:0.9rem;line-height:1.7;">
+      Ne jamais dire qu'un animal <strong>"choisit"</strong> de s'adapter ou <strong>"décide"</strong> de changer. L'évolution n'est <strong>pas intentionnelle</strong> !<br><br>
+      ❌ <em>"La girafe a allongé son cou pour manger les feuilles"</em><br>
+      ✅ <em>"Les girafes au cou long survivaient mieux, elles ont donc eu plus de descendants"</em>
+    </p>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ===================== QCM ===================== -->
+
+  <section id="qcm" class="section">
+    <div class="section-title">📝 QCM — Entraîne-toi !</div>
+
+```
+<div class="score-bar">
+  <div>
+    <div class="score-label">Score</div>
+    <div class="score-num" id="scoreDisplay">0 / 6</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <button class="reset-btn" onclick="resetQCM()">🔄 Recommencer</button>
+</div>
+
+<div id="qcm-container">
+
+  <div class="qcm-question" id="q1">
+    <div class="q-text"><span class="q-num">1</span> Une mutation, c'est…</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q1','wrong','Une mutation est une modification accidentelle de l\'ADN, pas un choix.')">
+        <div class="option-letter">A</div> Un choix fait par l'animal pour s'adapter
+      </div>
+      <div class="option correct-answer" onclick="answer(this,'q1','correct','✅ Bonne réponse ! Une mutation = modification accidentelle de l\'ADN.')">
+        <div class="option-letter">B</div> Une modification accidentelle de l'ADN
+      </div>
+      <div class="option" onclick="answer(this,'q1','wrong','Non, une mutation est dans l\'ADN, ce n\'est pas forcément une maladie.')">
+        <div class="option-letter">C</div> Une maladie héréditaire
+      </div>
+      <div class="option" onclick="answer(this,'q1','wrong','Non ! Les mutations se transmettent aux enfants, elles ne se voient pas forcément pendant la vie.')">
+        <div class="option-letter">D</div> Un changement visible pendant la vie
+      </div>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <div class="qcm-question" id="q2">
+    <div class="q-text"><span class="q-num">2</span> La sélection naturelle favorise…</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q2','wrong','Pas forcément les plus grands ! Ça dépend de l\'environnement.')">
+        <div class="option-letter">A</div> Les individus les plus grands
+      </div>
+      <div class="option" onclick="answer(this,'q2','wrong','L\'intelligence n\'est pas forcément un avantage dans tous les environnements.')">
+        <div class="option-letter">B</div> Les individus les plus intelligents
+      </div>
+      <div class="option correct-answer" onclick="answer(this,'q2','correct','✅ Exactement ! Les mieux adaptés à leur environnement survivent et se reproduisent plus.')">
+        <div class="option-letter">C</div> Les individus les mieux adaptés à leur environnement
+      </div>
+      <div class="option" onclick="answer(this,'q2','wrong','Non, ce n\'est pas le nombre de mutations qui compte, mais si elles sont avantageuses.')">
+        <div class="option-letter">D</div> Les individus qui mutent le plus
+      </div>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <div class="qcm-question" id="q3">
+    <div class="q-text"><span class="q-num">3</span> Deux groupes d'animaux forment deux espèces différentes quand…</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q3','wrong','Vivre dans des pays différents ne suffit pas, c\'est la reproduction qui définit une espèce.')">
+        <div class="option-letter">A</div> Ils vivent dans des pays différents
+      </div>
+      <div class="option" onclick="answer(this,'q3','wrong','La couleur ne définit pas une espèce.')">
+        <div class="option-letter">B</div> Ils ont des couleurs différentes
+      </div>
+      <div class="option correct-answer" onclick="answer(this,'q3','correct','✅ Bravo ! C\'est la définition même d\'une espèce : pouvoir se reproduire et avoir des descendants fertiles.')">
+        <div class="option-letter">C</div> Ils ne peuvent plus se reproduire entre eux (ou descendants stériles)
+      </div>
+      <div class="option" onclick="answer(this,'q3','wrong','Non, la nourriture ne définit pas une espèce.')">
+        <div class="option-letter">D</div> Ils mangent des aliments différents
+      </div>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <div class="qcm-question" id="q4">
+    <div class="q-text"><span class="q-num">4</span> La dérive génétique, c'est…</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q4','wrong','Non, c\'est la sélection naturelle qui implique l\'environnement.')">
+        <div class="option-letter">A</div> Une sélection par l'environnement
+      </div>
+      <div class="option correct-answer" onclick="answer(this,'q4','correct','✅ Correct ! Population isolée + hasard des fécondations = dérive génétique.')">
+        <div class="option-letter">B</div> Une évolution par hasard d'une population isolée
+      </div>
+      <div class="option" onclick="answer(this,'q4','wrong','Les mutations ne sont jamais volontaires !')">
+        <div class="option-letter">C</div> Une mutation volontaire
+      </div>
+      <div class="option" onclick="answer(this,'q4','wrong','L\'évolution n\'est jamais un choix !')">
+        <div class="option-letter">D</div> Le choix des individus les plus forts
+      </div>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <div class="qcm-question" id="q5">
+    <div class="q-text"><span class="q-num">5</span> Lamarck pensait que…</div>
+    <div class="options">
+      <div class="option correct-answer" onclick="answer(this,'q5','correct','✅ Oui, c\'est bien la théorie (fausse) de Lamarck : les caractères acquis se transmettent.')">
+        <div class="option-letter">A</div> Les caractères acquis pendant la vie se transmettent aux enfants
+      </div>
+      <div class="option" onclick="answer(this,'q5','wrong','C\'est la théorie de Darwin, pas Lamarck.')">
+        <div class="option-letter">B</div> Seules les mutations se transmettent
+      </div>
+      <div class="option" onclick="answer(this,'q5','wrong','Lamarck croyait bien en l\'évolution, mais sa théorie était fausse.')">
+        <div class="option-letter">C</div> Les espèces n'évoluent pas
+      </div>
+      <div class="option" onclick="answer(this,'q5','wrong','L\'ADN n\'était pas encore connu à l\'époque de Lamarck.')">
+        <div class="option-letter">D</div> L'ADN dirige l'évolution
+      </div>
+    </div>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <div class="qcm-question" id="q6">
+    <div class="q-text"><span class="q-num">6</span> Les moustiques <em>Culex molestus</em> sont une nouvelle espèce car…</div>
+    <div class="options">
+      <div class="option" onclick="answer(this,'q6','wrong','Vivre sous terre ne suffit pas à être une nouvelle espèce.')">
+        <div class="option-letter">A</div> Ils vivent sous terre
+      </div>
+      <div class="option" onclick="answer(this,'q6','wrong','La taille ne définit pas une espèce.')">
+        <div class="option-letter">B</div> Ils sont plus petits
+      </div>
+      <div class="option correct-answer" onclick="answer(this,'q6','correct','✅ Parfait ! C\'est exactement ça : la reproduction est devenue impossible entre les deux groupes.')">
+        <div class="option-letter">C</div> Ils ne peuvent plus se reproduire avec les moustiques de surface
+      </div>
+      <div class="option" onclick="answer(this,'q6','wrong','L\'évolution n\'est jamais volontaire !')">
+        <div class="option-letter">D</div> Ils ont muté volontairement
+      </div>
+    </div>
+    <div class="feedback" id="fb6"></div>
+  </div>
+
+</div>
+```
+
+  </section>
+
+  <!-- ===================== BREVET ===================== -->
+
+  <section id="brevet" class="section">
+    <div class="section-title">🎯 Astuces pour le Brevet</div>
+
+```
+<div class="tip-card">
+  <div class="tip-icon">🔑</div>
+  <div>
+    <div class="tip-title">Les mots-clés qui font gagner des points</div>
+    <div class="tip-text">Utilise TOUJOURS ces mots dans tes réponses :</div>
+    <div class="keywords">
+      <span class="keyword">mutation</span>
+      <span class="keyword">sélection naturelle</span>
+      <span class="keyword">caractère avantageux</span>
+      <span class="keyword">transmission</span>
+      <span class="keyword">isolement géographique</span>
+      <span class="keyword">dérive génétique</span>
+      <span class="keyword">nouvelle espèce</span>
+      <span class="keyword">reproduction impossible</span>
+      <span class="keyword">biodiversité</span>
+    </div>
+  </div>
+</div>
+
+<div class="tip-card">
+  <div class="tip-icon">🚫</div>
+  <div>
+    <div class="tip-title">Piège n°1 — Ne jamais dire que l'animal "choisit"</div>
+    <div class="tip-text">
+      ❌ <em>"La girafe a allongé son cou pour manger"</em><br>
+      ✅ <em>"Les girafes nées avec un cou plus long survivaient mieux et se reproduisaient plus"</em><br><br>
+      L'évolution n'est <strong>jamais intentionnelle</strong> !
+    </div>
+  </div>
+</div>
+
+<div class="tip-card">
+  <div class="tip-icon">🔀</div>
+  <div>
+    <div class="tip-title">Piège n°2 — Dérive génétique ≠ Sélection naturelle</div>
+    <div class="tip-text">
+      <strong>Dérive génétique</strong> = hasard + isolement (peu importe si c'est avantageux)<br>
+      <strong>Sélection naturelle</strong> = avantage dans un environnement précis
+    </div>
+  </div>
+</div>
+
+<div class="tip-card">
+  <div class="tip-icon">🐯</div>
+  <div>
+    <div class="tip-title">Piège n°3 — Ressemblance ≠ même espèce</div>
+    <div class="tip-text">
+      Deux animaux qui se ressemblent ne sont pas forcément de la même espèce.<br>
+      C'est la <strong>reproduction fertile</strong> qui définit une espèce, pas l'apparence !
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">✍️</span> Comment répondre à une question de schéma</div>
+  <div class="steps" style="margin-top:0.5rem;">
+    <div class="step">
+      <div class="step-num" style="background:rgba(0,212,170,0.2);color:var(--accent3);">1</div>
+      <div class="step-text"><strong>Titre</strong> le schéma</div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:rgba(0,212,170,0.2);color:var(--accent3);">2</div>
+      <div class="step-text">Montre la <strong>population de départ</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:rgba(0,212,170,0.2);color:var(--accent3);">3</div>
+      <div class="step-text">Montre l'<strong>événement séparateur</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:rgba(0,212,170,0.2);color:var(--accent3);">4</div>
+      <div class="step-text">Montre les <strong>deux groupes qui évoluent différemment</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:rgba(0,212,170,0.2);color:var(--accent3);">5</div>
+      <div class="step-text">Montre que la <strong>reproduction devient impossible</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:rgba(0,212,170,0.2);color:var(--accent3);">6</div>
+      <div class="step-text">Conclure : <strong>nouvelle espèce = biodiversité augmente</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">⭐</span> La phrase parfaite pour conclure au brevet</div>
+  <div class="phrase-brevet">
+    "La <strong>séparation géographique</strong> d'une population, combinée à la <strong>sélection naturelle</strong> et à la <strong>dérive génétique</strong>, peut aboutir à l'apparition d'une <strong>nouvelle espèce</strong> lorsque la reproduction entre les deux groupes devient impossible. Cela contribue à l'augmentation de la <strong>biodiversité</strong>."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">📊</span> Tableau récap ultra-rapide</div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+      <thead>
+        <tr style="border-bottom:1.5px solid var(--border);">
+          <th style="padding:0.8rem;text-align:left;color:var(--accent3);">Mécanisme</th>
+          <th style="padding:0.8rem;text-align:left;color:var(--accent3);">Cause</th>
+          <th style="padding:0.8rem;text-align:left;color:var(--accent3);">Résultat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:0.8rem;font-weight:700;">🔬 Mutation</td>
+          <td style="padding:0.8rem;color:var(--muted);">Erreur dans l'ADN (hasard)</td>
+          <td style="padding:0.8rem;color:var(--muted);">Nouvelles variations</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:0.8rem;font-weight:700;">🏆 Sélection naturelle</td>
+          <td style="padding:0.8rem;color:var(--muted);">Environnement favorise certains</td>
+          <td style="padding:0.8rem;color:var(--muted);">Les mieux adaptés se reproduisent +</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:0.8rem;font-weight:700;">🎲 Dérive génétique</td>
+          <td style="padding:0.8rem;color:var(--muted);">Isolement + hasard</td>
+          <td style="padding:0.8rem;color:var(--muted);">Population isolée évolue différemment</td>
+        </tr>
+        <tr>
+          <td style="padding:0.8rem;font-weight:700;">🌍 Nouvelle espèce</td>
+          <td style="padding:0.8rem;color:var(--muted);">Sélection + dérive dans le temps</td>
+          <td style="padding:0.8rem;color:var(--muted);">Reproduction impossible entre les groupes</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+```
+
+  </section>
+
+</div>
+
+<script>
+  // TAB NAVIGATION
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // QCM LOGIC
+  let score = 0;
+  let answered = {};
+
+  function answer(el, qId, result, explanation) {
+    if (answered[qId]) return;
+    answered[qId] = true;
+
+    const options = el.closest('.options').querySelectorAll('.option');
+    options.forEach(opt => {
+      opt.style.pointerEvents = 'none';
+      if (opt.classList.contains('correct-answer')) opt.classList.add('correct');
+    });
+
+    const fb = document.getElementById('fb' + qId.replace('q',''));
+    fb.textContent = explanation;
+    fb.classList.add('show');
+
+    if (result === 'correct') {
+      el.classList.add('correct');
+      fb.classList.add('correct-fb');
+      score++;
+    } else {
+      el.classList.add('wrong');
+      fb.classList.add('wrong-fb');
+    }
+
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = 6;
+    document.getElementById('scoreDisplay').textContent = score + ' / ' + total;
+    document.getElementById('progressFill').style.width = (score / total * 100) + '%';
+  }
+
+  function resetQCM() {
+    score = 0;
+    answered = {};
+    updateScore();
+
+    document.querySelectorAll('.option').forEach(opt => {
+      opt.classList.remove('correct', 'wrong');
+      opt.style.pointerEvents = '';
+    });
+
+    document.querySelectorAll('.feedback').forEach(fb => {
+      fb.classList.remove('show', 'correct-fb', 'wrong-fb');
+      fb.textContent = '';
+    });
+  }
+</script>
+
+</body>
+</html>
